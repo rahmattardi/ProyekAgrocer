@@ -1,0 +1,22 @@
+[
+    {
+        "id": "06b775abe278a01c",
+        "type": "function",
+        "z": "bec080fda9350703",
+        "name": "function 3",
+        "func": "var history = context.get('birdHistory') || [];\n\nvar waktu = new Date().toLocaleTimeString();\n\nvar dataBaru = {\n    \"Waktu\": waktu,\n    \"Status\": msg.payload.status,\n    \"Jarak\": msg.payload.jarak + \" cm\"\n};\nhistory.unshift(dataBaru);\nif (history.length > 10) {\n    history.pop();\n}\n\ncontext.set('birdHistory', history);\nmsg.payload = history;\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 600,
+        "y": 420,
+        "wires": [
+            [
+                "1405cbaae1ecde3b"
+            ]
+        ]
+    }
+]
